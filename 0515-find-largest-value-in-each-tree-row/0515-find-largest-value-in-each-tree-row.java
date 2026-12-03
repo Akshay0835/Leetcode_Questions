@@ -22,7 +22,7 @@ class Solution {
         }
         q.offer(root);
         while(!q.isEmpty()){
-            List<Integer> sub=new ArrayList<>();
+            int max=q.peek().val;
             int level=q.size();
             for(int i=0;i<level;i++){
                 if(q.peek().left!=null){
@@ -31,9 +31,12 @@ class Solution {
                 if(q.peek().right!=null){
                     q.offer(q.peek().right);
                 }
-                sub.add(q.poll().val);
+                int x=q.poll().val;
+                if(x>max){
+                    max=x;
+                }
             }
-            ans.add(Collections.max(sub));
+            ans.add(max);
         }
         return ans;
     }

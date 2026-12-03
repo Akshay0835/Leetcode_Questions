@@ -16,7 +16,6 @@
 class Solution {
     public List<Integer> largestValues(TreeNode root) {
         Queue<TreeNode> q=new LinkedList<>();
-        List<List<Integer>> list=new ArrayList<>();
         List<Integer> ans=new ArrayList<>();
         if(root==null){
             return ans;
@@ -34,10 +33,7 @@ class Solution {
                 }
                 sub.add(q.poll().val);
             }
-            list.add(sub);
-        }
-        for(List<Integer> a:list){
-            ans.add(Collections.max(a));
+            ans.add(Collections.max(sub));
         }
         return ans;
     }
